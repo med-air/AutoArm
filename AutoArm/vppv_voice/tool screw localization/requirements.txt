@@ -1,0 +1,2 @@
+ultralytics==8.4.116
+PyYAML>=6.0,<7

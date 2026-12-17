@@ -1,0 +1,15 @@
+/models/
+/logs/
+/datasets/
+/runtime_records/
+/GUI_QT_English/logs/
+/GUI_QT_English/.gui_qt_recovery_checkpoint.json
+/vppv_voice/Visual_Parsing/SAM2S_inference/SAM2S_inference/agent/io/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.safetensors

@@ -1,0 +1,9 @@
+PySide6
+requests
+fastapi
+uvicorn[standard]
+pydantic
+pyyaml
+numpy
+scipy
+opencv-python

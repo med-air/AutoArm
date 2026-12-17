@@ -1,0 +1,80 @@
+oow_model_path:
+- voice/hi_nova.tflite
+- voice/hey_nova.tflite
+- voice/knee_how_shall_kong.tflite
+- voice/hey_shall_kong.tflite
+commands:
+  command_timeout_seconds: 2
+  pause_threshold_seconds:
+    en: 0.8
+    zh: 1.5
+  phrase_time_limit_seconds: 2
+languages:
+  supported:
+  - en
+  - zh
+  default: zh
+save_audio_data: true
+whisper:
+    checkpoint_path: voice/tiny-finetuned_400_data.pt
+    device: auto
+    language: en
+# Second-stage speaker gate after openWakeWord (requires sherpa-onnx + enrolled profile).
+speaker_verification:
+  enabled: False
+  filter_commands: False
+  openwakeword_repo: null
+  model_path: speaker_models/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx
+  profile_path: speaker_artifacts_hc_new/voice_profile.npz
+  threshold_path: speaker_artifacts_hc_new/threshold.json
+  wakeword_threshold: 0.5
+  # Optional override; defaults to the calibrated wake threshold above.
+  # command_threshold: 0.4358
+voice_responses:
+  enabled: false
+  async: true
+  engine_preference:
+  - pyttsx3
+  - speech_dispatcher
+  - espeak
+  rate: 160
+  volume: 1.0
+  fallback_wav_path: notification.wav
+trajectory_visualization:
+  show_2d: false
+  show_3d: false
+  use_dev_2d_preview: false
+task_confirmation:
+  enabled: true
+  prompt: I have planned the trajectory. Waiting for your confirmation.
+  timeout_seconds: 0.0
+  on_timeout: cancel
+vlm_image_saving:
+  enabled: false
+  save_path: /home/mrc-pc/Desktop/surgical_vppv_vlm/LLaMA-Factory/data/surgical_vlm_buffer/left.jpg
+  save_interval: 0.5
+  crop_top: 40
+  crop_bottom: 550
+keyboard_backdoor:
+  enabled: false
+logging:
+  log_file: logs/surgicalcopilot_actions.log
+workspace_limits:
+  x_min: -0.2812
+  x_max: -0.03
+  y_min: -0.2595
+  y_max: 0.1211
+  z_min: -0.3007
+  z_max: 0.124
+  max_arm_length: 0.2822
+  max_step_distance: 0.05
+rotation_limits:
+  roll_min: -2.1287
+  roll_max: 1.2886
+  pitch_min: -3.14
+  pitch_max: 3.14
+  yaw_min: -3.14
+  yaw_max: 3.14
+gui_defaults:
+  segmentation_backend: sam2s_remote
+  voice_assistant_enabled: true
