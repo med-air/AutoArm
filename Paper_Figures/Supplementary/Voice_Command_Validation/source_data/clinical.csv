@@ -1,0 +1,7 @@
+surgeon,task,success,total
+Surgeon 1,wake,66,67
+Surgeon 2,wake,37,37
+Surgeon 3,wake,6,6
+Surgeon 1,command,66,67
+Surgeon 2,command,37,38
+Surgeon 3,command,6,6

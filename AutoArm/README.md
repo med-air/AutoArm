@@ -1,8 +1,33 @@
 # AutoArm runtime
 
-This directory contains the Surgical Copilot Qt desktop app, FastAPI backend, task and safety runtime, and the inference source required by the launcher. Supply the model assets separately.
+This directory contains the Surgical Copilot Qt desktop app, FastAPI backend, task and safety runtime, and the inference source required by the launcher. The main window can open without model assets.
 
-## Run
+## GUI-only review
+
+From the repository root on Ubuntu 22.04, follow the [system prerequisites](../README.md#install-dependencies), then run the following commands.
+
+```bash
+python3.10 -m venv "$HOME/.venvs/autoarm-gui"
+source "$HOME/.venvs/autoarm-gui/bin/activate"
+python -m pip install -r AutoArm/GUI_QT_English/requirements-review.txt
+python -m pip check
+```
+
+### Launch and inspect the application
+
+```bash
+python AutoArm/GUI_QT_English/run.py
+```
+
+This starts the same desktop entry point as `./run_vppv_stack.sh --gui-only` using the active Python environment. The shell launcher is for workstations with Conda and defaults to the `csros_2` environment.
+
+**Expected result.** The terminal prints `GUI_QT_STARTUP_BUILD`. The SurRoL window shows **STAGE 1 - PREOPERATIVE PREP** and **BOOT SELF-CHECK**. Review the workflow in the sidebar and close the window to stop the local server. GUI-only skips the local SAM2S service. Hardware controls remain available. On a review machine, stop at the initial screen before connecting devices, calibrating or running tasks.
+
+**Tested setup.** On Ubuntu 22.04.5 LTS (x86-64) with Python 3.10.12, installing the Python dependencies took about 3 minutes over broadband. The initial page was visible within 3 seconds in an offscreen Qt test. Download speed and desktop hardware affect these times. To reopen the application, activate the same environment and rerun the launch command.
+
+## Run the full stack
+
+See the [workstation installation guide](INSTALL.md) for robot dependencies and SDK setup.
 
 From the AutoArm repository root:
 

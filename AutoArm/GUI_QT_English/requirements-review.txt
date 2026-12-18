@@ -1,0 +1,10 @@
+# GUI-only review on Ubuntu 22.04 with Python 3.10
+PySide6==6.10.2
+requests==2.31.0
+fastapi==0.122.0
+uvicorn[standard]==0.38.0
+pydantic==2.12.4
+PyYAML==6.0.1
+numpy==1.26.4
+scipy==1.12.0
+opencv-python==4.8.1.78

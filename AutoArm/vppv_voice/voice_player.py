@@ -216,8 +216,8 @@ class VoicePlayer(nn.Module):
             # 2) legacy local models
             model_candidates.extend(
                 [
-                    os.path.join(model_dir, "voice", "hey_sierrol.tflite"),
-                    os.path.join(model_dir, "voice", "hey_serroll.tflite"),
+                    os.path.join(model_dir, "voice", "hey_surrol.tflite"),
+                    os.path.join(model_dir, "voice", "hey_surrol.tflite"),
                 ]
             )
             model_candidates = [p for p in model_candidates if os.path.exists(p)]
@@ -908,7 +908,7 @@ class VoicePlayer(nn.Module):
 
         checkpoint_path = os.environ.get("SURGICALCOPILOT_WHISPER_CHECKPOINT") or whisper_cfg.get(
             "checkpoint_path",
-            "voice/tiny-finetuned_400_data.pt",
+            "voice/tiny-finetuned.pt",
         )
         if not os.path.isabs(checkpoint_path):
             checkpoint_path = os.path.join(model_assets_dir(), checkpoint_path)
